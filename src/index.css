@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+
+* {
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  @apply bg-brand-background text-gray-900;
+  direction: rtl;
+}
+
+.wavy-header {
+  background-color: #ff6600;
+  background-image:
+    radial-gradient(at 47% 33%, hsl(22.00, 100%, 55%) 0, transparent 59%),
+    radial-gradient(at 82% 65%, hsl(36.00, 100%, 50%) 0, transparent 55%);
+}
+
+.wavy-ticker {
+    background-color: #d15200;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(28,100%,35%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 100%, hsla(24,100%,25%,1) 0, transparent 50%);
+}
+
+.card-shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card {
+  @apply bg-white rounded-lg border border-gray-200 overflow-hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.product-card:hover {
+  @apply shadow-md;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  @apply bg-brand-orange hover:bg-orange-600 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+}
+
+.btn-success {
+  @apply bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+}
+
+.btn-danger {
+  @apply bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+}
+
+.input-field {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent;
+}
+
+.select-field {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent bg-white;
+}
+
+.text-xs {
+  font-size: 0.7rem;
+}
+
+.text-sm {
+  font-size: 0.8rem;
+}
+
+.compact-card {
+  @apply p-2;
+}
+
+.compact-card h3 {
+  @apply text-sm font-medium;
+}
+
+.compact-card p {
+  @apply text-xs text-gray-600;
+}
+
+.price-tag {
+  @apply bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium;
+}
+
+.region-tag {
+  @apply bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs;
+}
+
+.quality-tag {
+  @apply bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs;
+}
+
+.supplier-type-tag {
+  @apply bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs;
+}
+
+.mobile-first {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  .mobile-first {
+    /* Removed max-width and margin-auto to allow full width on larger screens */
+    /* box-shadow can remain as it's a visual effect */
+  }
+}
+
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+.ticker-move {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker 50s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
